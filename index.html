@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Your team's next game, last result, and standings — at a glance." />
+    <meta name="theme-color" content="#0f1117" />
+    <title>Game Day Dashboard</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <h1 class="app-title">Game Day</h1>
+        <p class="app-subtitle">Your team, at a glance.</p>
+      </header>
+
+      <!-- Team selector -->
+      <section class="selector-section" id="selectorSection">
+        <form class="selector-form" id="selectorForm">
+          <input
+            class="selector-input"
+            id="teamInput"
+            type="text"
+            placeholder="Search for a team…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button class="selector-btn" type="submit">Go</button>
+        </form>
+        <p class="selector-error hidden" id="selectorError">Team not found. Try a different name.</p>
+      </section>
+
+      <!-- Loading state -->
+      <div class="loading hidden" id="loading">
+        <div class="spinner"></div>
+        <p>Loading your dashboard…</p>
+      </div>
+
+      <!-- Global error state -->
+      <div class="global-error hidden" id="globalError">
+        <p id="globalErrorMsg">Something went wrong. Please try again.</p>
+        <div class="global-error-actions">
+          <button class="error-btn primary" id="retryBtn">Try again</button>
+          <button class="error-btn" id="errorChangeTeamBtn">Change team</button>
+        </div>
+      </div>
+
+      <!-- Dashboard cards -->
+      <main class="dashboard hidden" id="dashboard">
+        <div class="team-heading">
+          <div class="team-heading-info">
+            <h2 id="teamName">FC Example</h2>
+            <p class="team-league" id="teamLeague"></p>
+          </div>
+          <button class="change-team-btn" id="changeTeamBtn">Change team</button>
+        </div>
+
+        <div class="cards">
+          <!-- Next Game card -->
+          <article class="card" id="nextGameCard">
+            <h3 class="card-label">Next Game</h3>
+            <div class="card-body">
+              <p class="card-match">
+                <span class="card-team home">FC Example</span>
+                <span class="card-vs">vs</span>
+                <span class="card-team away">Opponent FC</span>
+              </p>
+              <p class="card-meta">Saturday, 14 Jun 2026 &middot; 15:00</p>
+              <p class="card-meta venue">Wembley Stadium</p>
+              <p class="card-badge home-badge">Home</p>
+            </div>
+            <div class="card-empty hidden" id="nextGameEmpty">No upcoming games scheduled.</div>
+          </article>
+
+          <!-- Last Result card -->
+          <article class="card" id="lastResultCard">
+            <h3 class="card-label">Last Result</h3>
+            <div class="card-body">
+              <p class="card-match">
+                <span class="card-team home">FC Example</span>
+                <span class="card-score">2 – 1</span>
+                <span class="card-team away">Rival United</span>
+              </p>
+              <p class="card-meta">Wed, 4 Jun 2026</p>
+              <span class="result-badge win">W</span>
+            </div>
+          </article>
+
+          <!-- Standings card -->
+          <article class="card" id="standingsCard">
+            <h3 class="card-label">Standings</h3>
+            <div class="card-body standings-body">
+              <table class="standings-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Team</th>
+                    <th>P</th>
+                    <th>W</th>
+                    <th>D</th>
+                    <th>L</th>
+                    <th>Pts</th>
+                  </tr>
+                </thead>
+                <tbody id="standingsBody">
+                  <!-- populated placeholder rows -->
+                  <tr class="standings-row">
+                    <td>3</td>
+                    <td>Neighbor City</td>
+                    <td>36</td><td>20</td><td>8</td><td>8</td>
+                    <td>68</td>
+                  </tr>
+                  <tr class="standings-row highlight">
+                    <td>4</td>
+                    <td>FC Example</td>
+                    <td>36</td><td>18</td><td>9</td><td>9</td>
+                    <td>63</td>
+                  </tr>
+                  <tr class="standings-row">
+                    <td>5</td>
+                    <td>Bottom Town</td>
+                    <td>36</td><td>15</td><td>7</td><td>14</td>
+                    <td>52</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
